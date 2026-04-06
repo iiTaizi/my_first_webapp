@@ -1,50 +1,33 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the README at:
-// https://github.com/devcontainers/images/tree/main/src/javascript-node
 {
-  "name": "JavaScript Portfolio Site with GitHub Codespaces",
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "hostRequirements": {
-    "cpus": 4
-  },
-  "waitFor": "onCreateCommand",
-  "updateContentCommand": "npm install",
-  "postCreateCommand": "",
-  "postAttachCommand": {
-    "server": "npm start"
-  },
-
-  // Configure tool-specific properties.
+  "name": "Node.js Portfolio",
+  // 使用专门的 Node.js 镜像，比 universal 快得多，且自带 npm
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  
   "customizations": {
-    // Configure properties specific to VS Code.
     "vscode": {
-      // Add the IDs of extensions you want installed when the container is created.
       "extensions": [
         "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode",
-        "GitHub.copilot",
-        "ms-vscode.azure-account",
-        "ms-azuretools.vscode-azurestaticwebapps"
-      ],
-      "settings": {
-        "emmet.includeLanguages": {
-          "javascript": "javascriptreact"
-        },
-        "emmet.triggerExpansionOnTab": true
-      }
+        "esbenp.prettier-vscode"
+      ]
     }
   },
 
+  // 即使镜像出了问题，这里的 Features 也会强制把 Node 装上
   "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/azure-cli:1": {}
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
 
+  // 自动安装依赖
+  "postCreateCommand": "npm install",
+
+  "forwardPorts": [3000], // 通常 Web 项目默认是 3000
   "portsAttributes": {
-    "1234": {
+    "3000": {
       "label": "Application",
       "onAutoForward": "openPreview"
     }
-  },
-
-  "forwardPorts": [1234]
+  }
 }
