@@ -16,9 +16,9 @@ import React from "react";
  * Need an image? Check out https://unsplash.com to download a image you
  * freely use on your site.
  */
-import image from "../images/motion-background.jpg";
+import image from "../images/back.jpg";
 
-const imageAltText = "purple and blue abstract background";
+const imageAltText = "A stunning panorama of misty blue mountain ridges overlooking a dense forest dotted with vibrant autumn colors.";
 
 /**
  * Sort description that expands on your title on the Home component.
