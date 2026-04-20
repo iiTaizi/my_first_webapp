@@ -24,4 +24,4 @@ jobs:
           node-version: "20"
 
       - name: Install nuwa-skill
-        run: npx --yes skills add alchaincyf/nuwa-skill
+        run: npx --yes skills@latest add alchaincyf/nuwa-skill
